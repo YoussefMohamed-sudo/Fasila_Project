@@ -1,0 +1,15 @@
+/* Responsive Breakpoints */
+$breakpoint-xxs: 400px;
+$breakpoint-xs: 480px;
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+$breakpoint-xxl: 1400px;
+
+/* Responsive Mixins */
+@mixin mobile { @media (max-width: #{$breakpoint-md}) { @content; } }
+@mixin tablet { @media (min-width: #{$breakpoint-md}) and (max-width: #{$breakpoint-lg}) { @content; } }
+@mixin desktop { @media (min-width: #{$breakpoint-lg}) { @content; } }
+@mixin small-mobile { @media (max-width: #{$breakpoint-xs}) { @content; } }
+@mixin extra-small-mobile { @media (max-width: #{$breakpoint-xxs}) { @content; } }

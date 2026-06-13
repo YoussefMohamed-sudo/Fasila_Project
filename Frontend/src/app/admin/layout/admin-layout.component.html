@@ -1,0 +1,117 @@
+<div class="admin-branded-portal">
+    <!-- Branded Sidebar -->
+    <aside class="branded-sidebar" [class.show-mobile]="isSidebarVisible">
+        <div class="sidebar-top">
+            <div class="brand-logo">
+                <span class="logo-circle">FS</span>
+                <div class="brand-names">
+                    <span class="main-brand">FASILA</span>
+                    <span class="sub-brand">صفحة المسؤل</span>
+                </div>
+            </div>
+        </div>
+
+        <nav class="branded-nav">
+            <div class="nav-group">
+                <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+                    (click)="closeSidebarOnMobile()">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">{{ 'ADMIN.DASHBOARD' | translate }}</span>
+                </a>
+            </div>
+
+            <div class="nav-group-label">{{ 'ADMIN.CONTENT' | translate }}</div>
+            <div class="nav-group">
+                <a routerLink="/admin/products" routerLinkActive="active" (click)="closeSidebarOnMobile()">
+                    <span class="nav-icon">🌱</span>
+                    <span class="nav-text">{{ 'ADMIN.PRODUCTS' | translate }}</span>
+                </a>
+                <a routerLink="/admin/categories" routerLinkActive="active" (click)="closeSidebarOnMobile()">
+                    <span class="nav-icon">📂</span>
+                    <span class="nav-text">{{ 'ADMIN.CATEGORIES' | translate }}</span>
+                </a>
+                <a routerLink="/admin/reviews" routerLinkActive="active" (click)="closeSidebarOnMobile()">
+                    <span class="nav-icon">⭐</span>
+                    <span class="nav-text">{{ 'ADMIN.REVIEWS' | translate }}</span>
+                </a>
+
+            </div>
+
+
+
+            <div class="nav-group-label">{{ 'ADMIN.COMPANY' | translate }}</div>
+            <div class="nav-group">
+                <a routerLink="/admin/team-members" routerLinkActive="active" (click)="closeSidebarOnMobile()">
+                    <span class="nav-icon">👥</span>
+                    <span class="nav-text">{{ 'ADMIN.TEAM_MEMBERS' | translate }}</span>
+                </a>
+                <a routerLink="/admin/partners" routerLinkActive="active" (click)="closeSidebarOnMobile()">
+                    <span class="nav-icon">🤝</span>
+                    <span class="nav-text">{{ 'ADMIN.PARTNERS' | translate }}</span>
+                </a>
+            </div>
+
+            <div class="nav-group-label">{{ 'ADMIN.COMMUNICATIONS' | translate }}</div>
+            <div class="nav-group">
+                <a routerLink="/admin/orders" routerLinkActive="active" (click)="closeSidebarOnMobile()">
+                    <span class="nav-icon">🛍️</span>
+                    <span class="nav-text">{{ 'ADMIN.ORDERS' | translate }}</span>
+                </a>
+                <a routerLink="/admin/messages" routerLinkActive="active" (click)="closeSidebarOnMobile()">
+                    <span class="nav-icon">📧</span>
+                    <span class="nav-text">{{ 'ADMIN.MESSAGES' | translate }}</span>
+                </a>
+                <a routerLink="/admin/newsletter" routerLinkActive="active" (click)="closeSidebarOnMobile()">
+                    <span class="nav-icon">📬</span>
+                    <span class="nav-text">{{ 'ADMIN.NEWSLETTER' | translate }}</span>
+                </a>
+            </div>
+
+            <div class="nav-group-label">{{ 'ADMIN.SYSTEM' | translate }}</div>
+            <div class="nav-group">
+                <a routerLink="/admin/users" routerLinkActive="active" (click)="closeSidebarOnMobile()">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-text">{{ 'ADMIN.USERS' | translate }}</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a routerLink="/" class="btn-exit">
+                <span>←</span> {{ 'ADMIN.BACK_TO_SITE' | translate }}
+            </a>
+        </div>
+    </aside>
+
+    <!-- Portal Main -->
+    <div class="branded-main">
+        <header class="branded-header">
+            <div class="header-left">
+                <button class="mobile-toggle-btn" (click)="toggleSidebar()">☰</button>
+                <div class="location-trail">
+                    <span class="root">{{ 'SEO.SITE_NAME' | translate }}</span>
+                    <span class="separator">/</span>
+                    <span class="current">{{ 'ADMIN.' + currentSection | translate }}</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="profile-pill">
+                    <div class="profile-text">
+                        <span class="name">المسؤل</span>
+                        <span class="status">متصل</span>
+                    </div>
+                    <div class="profile-img">NCT</div>
+                </div>
+            </div>
+        </header>
+
+        <main class="branded-content">
+            <div class="content-wrapper">
+                <router-outlet></router-outlet>
+            </div>
+        </main>
+    </div>
+
+    <!-- Backdrop -->
+    <div class="portal-backdrop" *ngIf="isSidebarVisible" (click)="toggleSidebar()"></div>
+</div>
