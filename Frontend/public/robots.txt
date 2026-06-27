@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pyramids-eg.net/sitemap.xml
